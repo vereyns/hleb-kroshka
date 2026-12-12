@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Хлеб &amp; Крошка · Панель директора</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div><h1>Хлеб &amp; Крошка</h1><p>Панель директора</p></div>
+    <button id="logout" type="button" hidden>Выйти</button>
+  </header>
+  <p id="message" role="status" aria-live="polite"></p>
+  <form id="login" class="card" method="post">
+    <h2>Вход</h2>
+    <label>Почта<input name="email" type="email" autocomplete="username" required></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+    <button disabled>Войти</button>
+  </form>
+  <main id="panel" hidden>
+    <div class="scope">
+      <label>Филиал<select id="location" aria-label="Филиал"></select></label>
+      <label>Период продаж<select id="period"><option value="7">7 дней</option><option value="30">30 дней</option><option value="90">90 дней</option></select></label>
+    </div>
+    <section class="card">
+      <h2>Продажи</h2>
+      <dl class="metrics">
+        <div><dt>Выручка</dt><dd id="gross">—</dd></div>
+        <div><dt>Возвраты онлайн</dt><dd id="refunds">—</dd></div>
+        <div><dt>После возвратов</dt><dd id="net">—</dd></div>
+        <div><dt>Выданные заказы</dt><dd id="count">—</dd></div>
+      </dl>
+      <p class="muted">Учитываются выданные и оплаченные заказы. Возврат уменьшает выручку даты исходной продажи.</p>
+      <div class="table-wrap">
+        <table><thead><tr><th>Дата</th><th>Заказы</th><th>Единицы</th><th>Выручка</th><th>Возвраты</th></tr></thead><tbody id="sales"></tbody></table>
+      </div>
+    </section>
+    <div class="management">
+      <form id="branch-form" class="card">
+        <h2>Филиалы</h2>
+        <label>Код филиала<input name="branch" required maxlength="100" pattern="[a-zA-Z0-9_\-]+"></label>
+        <label>Название<input name="name" required maxlength="120"></label>
+        <label>Адрес самовывоза<input name="pickupAddress" required maxlength="250"></label>
+        <label>Доставка <input type="checkbox" name="deliveryEnabled"></label>
+        <label>Тариф доставки, ₽<input type="number" name="deliveryFee" min="0" max="100000" step="0.01" value="0" required></label>
+        <p id="online" class="muted"></p>
+        <button>Сохранить филиал</button>
+      </form>
+      <form id="staff-form" class="card">
+        <h2>Персонал</h2>
+        <label>UID аккаунта<input name="uid" required maxlength="100"></label>
+        <label>Доступ<select name="role"><option value="staff">Сотрудник выбранного филиала</option><option value="customer">Отозвать доступ сотрудника</option></select></label>
+        <button>Сохранить доступ</button>
+        <ul id="staff-list" class="records"></ul>
+      </form>
+      <form id="product-form" class="card">
+        <h2>Товары филиала</h2>
+        <label>Код товара<input name="product" required maxlength="100" pattern="[a-zA-Z0-9_\-]+"></label>
+        <label>Название<input name="name" required maxlength="120"></label>
+        <label>Цена, ₽<input name="price" type="number" step="0.01" min="0.01" max="100000" required></label>
+        <label>HTTPS-ссылка фото<input name="photoUrl" type="url" maxlength="2000"></label>
+        <button>Сохранить товар</button>
+        <ul id="product-list" class="records"></ul>
+      </form>
+    </div>
+    <section class="card">
+      <h2>Последние заказы филиала</h2>
+      <div id="orders" class="orders"></div>
+    </section>
+  </main>
+</body>
+</html>
