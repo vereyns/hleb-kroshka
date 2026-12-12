@@ -1,0 +1,31 @@
+:root { color-scheme: light; font-family: system-ui, sans-serif; color: #312117; background: #f9f4ed; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1200px; padding: 28px clamp(14px, 4vw, 44px); }
+header, .scope { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
+header p { color: #685247; margin: 2px 0 0; }
+h1, h2, p { margin: 0 0 12px; }
+h1 { font-family: Georgia, serif; font-size: clamp(30px, 5vw, 46px); }
+h2 { font-size: 19px; }
+.card { background: white; border: 1px solid #e8dbcc; border-radius: 14px; padding: 18px; margin: 14px 0; min-width: 0; }
+label { display: grid; gap: 5px; font-size: 14px; margin: 8px 0; }
+input, select, button { font: inherit; border-radius: 6px; padding: 8px 10px; }
+input, select { border: 1px solid #b6a393; min-width: 0; }
+input[type=checkbox] { justify-self: start; }
+button { border: 1px solid #744324; background: #744324; color: white; cursor: pointer; margin: 4px 4px 4px 0; }
+button:disabled { opacity: .58; cursor: default; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #493219; outline-offset: 3px; }
+#login { max-width: 420px; }
+#message { min-height: 1.5em; margin: 10px 0; }
+.management { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.management .card { margin: 0; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.metrics > div { background: #f6ecde; padding: 12px; border-radius: 8px; }
+dt, .muted { color: #685247; font-size: 14px; }
+dd { font-weight: 650; font-size: 21px; margin: 4px 0 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+td, th { text-align: left; padding: 8px; border-bottom: 1px solid #e8dbcc; white-space: nowrap; }
+.orders article, .records li { padding: 9px 0; border-top: 1px solid #e8dbcc; overflow-wrap: anywhere; }
+.orders h3 { margin: 0 0 6px; font-size: 16px; }
+.records { padding: 0; list-style: none; max-height: 240px; overflow-y: auto; }
+[hidden] { display: none !important; }

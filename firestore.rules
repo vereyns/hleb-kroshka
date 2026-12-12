@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function director() { return signed() && request.auth.token.get('role', '') == 'director'; }
+    function member() {
+      return get(/databases/$(database)/documents/staff/$(request.auth.uid)).data;
+    }
+    function staffAt(branch) {
+      return signed() && member().active == true && member().branch == branch;
+    }
+    match /branches/{branch} {
+      allow read: if true;
+      match /products/{product} { allow read: if true; }
+      match /sales/{day} { allow read: if director(); }
+    }
+    match /staff/{uid} {
+      allow get: if director() || (signed() && request.auth.uid == uid);
+      allow list: if director();
+    }
+    match /orders/{order} {
+      allow read: if director() || (signed() && resource.data.uid == request.auth.uid) || staffAt(resource.data.branch);
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
